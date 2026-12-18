@@ -735,7 +735,7 @@
       <div class="section-header" style="margin-bottom: var(--space-4)">
         <div class="section-title-group">
           <div class="section-title">Wöchentliche Veränderung</div>
-          <div class="section-subtitle" id="deltaSubtitle">vs. Vorwoche</div>
+          <div class="section-subtitle" id="deltaSubtitle">vs. vorheriger Meldung</div>
         </div>
       </div>
       <div id="deltaRows">–</div>
@@ -859,6 +859,8 @@ const COT_DATA = [
   { date:"2026-11-24", close:7217.5, ncLong:290984, ncShort:343230, oi:2177354 },
   { date:"2026-12-01", close:7415.25, ncLong:284238, ncShort:325648, oi:2093279 },
   { date:"2026-12-08", close:7261.5, ncLong:286083, ncShort:354578, oi:2156509 },
+  { date:"2026-12-14", close:6991.75, ncLong:321337, ncShort:358922, oi:2520349 },
+  { date:"2026-12-16", close:6972.25, ncLong:328480, ncShort:374714, oi:2648405 },
 ];
 
 // ═══════════════════════════════════════════
@@ -913,7 +915,7 @@ function renderKPIs(data) {
   document.getElementById('kpiNet').textContent = fmtNum(latestNet);
   document.getElementById('kpiNet').className = 'kpi-value ' + (latestNet < 0 ? 'bear' : 'bull');
   const netChangeEl = document.getElementById('kpiNetChange');
-  netChangeEl.textContent = (deltaNET > 0 ? '▲ ' : '▼ ') + fmtNum(Math.abs(deltaNET)) + ' zur Vorwoche';
+  netChangeEl.textContent = (deltaNET > 0 ? '▲ ' : '▼ ') + fmtNum(Math.abs(deltaNET)) + ' zur vorherigen Meldung';
   netChangeEl.className = 'kpi-change ' + (deltaNET >= 0 ? 'positive' : 'negative');
 
   // Short
